@@ -9,26 +9,23 @@ namespace robot_controller_api.Controllers
     [Route("api/robot-commands")]
     public class RobotCommandsController : ControllerBase
     {
-        private static readonly List<RobotCommand> _commands = new List<RobotCommand>
-        {
-            new RobotCommand(1, "LEFT", true, DateTime.Now, DateTime.Now, "Turn left"),
-            new RobotCommand(2, "RIGHT", true, DateTime.Now, DateTime.Now, "Turn right"),
-            new RobotCommand(3, "MOVE", true, DateTime.Now, DateTime.Now, "Move forward"),
-            new RobotCommand(4, "PLACE", false, DateTime.Now, DateTime.Now, "Place robot on map"),
-            new RobotCommand(5, "REPORT", false, DateTime.Now, DateTime.Now, "Report position")
-        };
-
         [HttpGet()]
-        public IEnumerable<RobotCommand> GetAllRobotCommands() => _commands;
+        public ActionResult<IEnumerable<RobotCommand>> GetAllRobotCommands()
+        {
+            return Ok(Persistence.RobotCommandDataAccess.GetRobotCommands());
+        }
 
         [HttpGet("move")]
-        public IEnumerable<RobotCommand> GetMoveCommandsOnly() =>
-            _commands.Where(cmd => cmd.IsMoveCommand);
+        public ActionResult<IEnumerable<RobotCommand>> GetMoveCommandsOnly()
+        {
+            var all = Persistence.RobotCommandDataAccess.GetRobotCommands();
+            return Ok(all.Where(cmd => cmd.IsMoveCommand));
+        }
 
         [HttpGet("{id}", Name = "GetRobotCommand")]
         public IActionResult GetRobotCommandById(int id)
         {
-            var command = _commands.FirstOrDefault(c => c.Id == id);
+            var command = Persistence.RobotCommandDataAccess.GetRobotCommandById(id);
             if (command == null)
                 return NotFound();
             return Ok(command);
@@ -40,50 +37,51 @@ namespace robot_controller_api.Controllers
             if (newCommand == null)
                 return BadRequest();
 
-            if (_commands.Any(c => c.Name.Equals(newCommand.Name, StringComparison.OrdinalIgnoreCase)))
+            // Check for name conflict
+            var all = Persistence.RobotCommandDataAccess.GetRobotCommands();
+            if (all.Any(c => c.Name.Equals(newCommand.Name, StringComparison.OrdinalIgnoreCase)))
                 return Conflict();
 
-            int newId = _commands.Any() ? _commands.Max(c => c.Id) + 1 : 1;
-            var command = new RobotCommand(
-                newId,
-                newCommand.Name,
-                newCommand.IsMoveCommand,
-                DateTime.Now,
-                DateTime.Now,
-                newCommand.Description
-            );
-            _commands.Add(command);
-            return CreatedAtRoute("GetRobotCommand", new { id = command.Id }, command);
+            newCommand.CreatedDate = DateTime.Now;
+            newCommand.ModifiedDate = DateTime.Now;
+            int newId = Persistence.RobotCommandDataAccess.AddRobotCommand(newCommand);
+            var created = Persistence.RobotCommandDataAccess.GetRobotCommandById(newId);
+            return CreatedAtRoute("GetRobotCommand", new { id = newId }, created);
         }
 
         [HttpPut("{id}")]
         public IActionResult UpdateRobotCommand(int id, [FromBody] RobotCommand updatedCommand)
         {
-            var command = _commands.FirstOrDefault(c => c.Id == id);
-            if (command == null)
-                return NotFound();
-
             if (updatedCommand == null)
                 return BadRequest();
 
+            var existing = Persistence.RobotCommandDataAccess.GetRobotCommandById(id);
+            if (existing == null)
+                return NotFound();
+
             // Check for name conflict (ignore self)
-            if (_commands.Any(c => c.Id != id && c.Name.Equals(updatedCommand.Name, StringComparison.OrdinalIgnoreCase)))
+            var all = Persistence.RobotCommandDataAccess.GetRobotCommands();
+            if (all.Any(c => c.Id != id && c.Name.Equals(updatedCommand.Name, StringComparison.OrdinalIgnoreCase)))
                 return Conflict();
 
-            command.Name = updatedCommand.Name;
-            command.Description = updatedCommand.Description;
-            command.IsMoveCommand = updatedCommand.IsMoveCommand;
-            command.ModifiedDate = DateTime.Now;
+            updatedCommand.Id = id;
+            updatedCommand.CreatedDate = existing.CreatedDate;
+            updatedCommand.ModifiedDate = DateTime.Now;
+            bool updated = Persistence.RobotCommandDataAccess.UpdateRobotCommand(id, updatedCommand);
+            if (!updated)
+                return StatusCode(500);
             return NoContent();
         }
 
         [HttpDelete("{id}")]
         public IActionResult DeleteRobotCommand(int id)
         {
-            var command = _commands.FirstOrDefault(c => c.Id == id);
-            if (command == null)
+            var existing = Persistence.RobotCommandDataAccess.GetRobotCommandById(id);
+            if (existing == null)
                 return NotFound();
-            _commands.Remove(command);
+            bool deleted = Persistence.RobotCommandDataAccess.DeleteRobotCommand(id);
+            if (!deleted)
+                return StatusCode(500);
             return NoContent();
         }
     }

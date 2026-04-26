@@ -9,24 +9,23 @@ namespace robot_controller_api.Controllers
     [Route("api/maps")]
     public class MapsController : ControllerBase
     {
-        private static readonly List<Map> _maps = new List<Map>
-        {
-            new Map(1, 5, 5, "MOON", DateTime.Now, DateTime.Now, "Moon base map"),
-            new Map(2, 6, 6, "DEAKIN", DateTime.Now, DateTime.Now, "Deakin campus map"),
-            new Map(3, 5, 7, "BURWOOD", DateTime.Now, DateTime.Now, "Burwood area map")
-        };
-
         [HttpGet()]
-        public IEnumerable<Map> GetAllMaps() => _maps;
+        public ActionResult<IEnumerable<Map>> GetAllMaps()
+        {
+            return Ok(Persistence.MapDataAccess.GetMaps());
+        }
 
         [HttpGet("square")]
-        public IEnumerable<Map> GetSquareMaps() =>
-            _maps.Where(map => map.Columns == map.Rows);
+        public ActionResult<IEnumerable<Map>> GetSquareMaps()
+        {
+            var all = Persistence.MapDataAccess.GetMaps();
+            return Ok(all.Where(map => map.Columns == map.Rows));
+        }
 
         [HttpGet("{id}", Name = "GetMap")]
         public IActionResult GetMapById(int id)
         {
-            var map = _maps.FirstOrDefault(m => m.Id == id);
+            var map = Persistence.MapDataAccess.GetMapById(id);
             if (map == null)
                 return NotFound();
             return Ok(map);
@@ -38,52 +37,49 @@ namespace robot_controller_api.Controllers
             if (newMap == null)
                 return BadRequest();
 
-            if (_maps.Any(m => m.Name.Equals(newMap.Name, StringComparison.OrdinalIgnoreCase)))
+
+            // Check for duplicate by name (case-insensitive)
+            var all = Persistence.MapDataAccess.GetMaps();
+            if (all.Any(m => m.Name != null && m.Name.Equals(newMap.Name, StringComparison.OrdinalIgnoreCase)))
                 return Conflict();
 
-            int newId = _maps.Any() ? _maps.Max(m => m.Id) + 1 : 1;
-            var map = new Map(
-                newId,
-                newMap.Columns,
-                newMap.Rows,
-                newMap.Name,
-                DateTime.Now,
-                DateTime.Now,
-                newMap.Description
-            );
-            _maps.Add(map);
-            return CreatedAtRoute("GetMap", new { id = map.Id }, map);
+            int newId = Persistence.MapDataAccess.AddMap(newMap);
+            var created = Persistence.MapDataAccess.GetMapById(newId);
+            return CreatedAtRoute("GetMap", new { id = newId }, created);
         }
 
         [HttpPut("{id}")]
         public IActionResult UpdateMap(int id, [FromBody] Map updatedMap)
         {
-            var map = _maps.FirstOrDefault(m => m.Id == id);
-            if (map == null)
-                return NotFound();
-
             if (updatedMap == null)
                 return BadRequest();
 
-            // Check for name conflict (ignore self)
-            if (_maps.Any(m => m.Id != id && m.Name.Equals(updatedMap.Name, StringComparison.OrdinalIgnoreCase)))
+            var existing = Persistence.MapDataAccess.GetMapById(id);
+            if (existing == null)
+                return NotFound();
+
+
+            // Check for duplicate by name (ignore self, case-insensitive)
+            var all = Persistence.MapDataAccess.GetMaps();
+            if (all.Any(m => m.Id != id && m.Name != null && m.Name.Equals(updatedMap.Name, StringComparison.OrdinalIgnoreCase)))
                 return Conflict();
 
-            map.Name = updatedMap.Name;
-            map.Description = updatedMap.Description;
-            map.Columns = updatedMap.Columns;
-            map.Rows = updatedMap.Rows;
-            map.ModifiedDate = DateTime.Now;
+            updatedMap.Id = id;
+            bool updated = Persistence.MapDataAccess.UpdateMap(id, updatedMap);
+            if (!updated)
+                return StatusCode(500);
             return NoContent();
         }
 
         [HttpDelete("{id}")]
         public IActionResult DeleteMap(int id)
         {
-            var map = _maps.FirstOrDefault(m => m.Id == id);
-            if (map == null)
+            var existing = Persistence.MapDataAccess.GetMapById(id);
+            if (existing == null)
                 return NotFound();
-            _maps.Remove(map);
+            bool deleted = Persistence.MapDataAccess.DeleteMap(id);
+            if (!deleted)
+                return StatusCode(500);
             return NoContent();
         }
 
@@ -93,7 +89,7 @@ namespace robot_controller_api.Controllers
             if (x < 0 || y < 0)
                 return BadRequest();
 
-            var map = _maps.FirstOrDefault(m => m.Id == id);
+            var map = Persistence.MapDataAccess.GetMapById(id);
             if (map == null)
                 return NotFound();
 
