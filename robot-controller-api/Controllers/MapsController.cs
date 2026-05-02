@@ -9,12 +9,20 @@ namespace robot_controller_api.Controllers
     [Route("api/maps")]
     public class MapsController : ControllerBase
     {
+        /// <summary>
+        /// Gets all maps.
+        /// </summary>
+        /// <returns>List of all maps.</returns>
         [HttpGet()]
         public ActionResult<IEnumerable<Map>> GetAllMaps()
         {
             return Ok(Persistence.MapDataAccess.GetMaps());
         }
 
+        /// <summary>
+        /// Gets all square maps (where columns == rows).
+        /// </summary>
+        /// <returns>List of square maps.</returns>
         [HttpGet("square")]
         public ActionResult<IEnumerable<Map>> GetSquareMaps()
         {
@@ -22,6 +30,12 @@ namespace robot_controller_api.Controllers
             return Ok(all.Where(map => map.Columns == map.Rows));
         }
 
+        /// <summary>
+        /// Gets a map by its ID.
+        /// </summary>
+        /// <param name="id">The ID of the map.</param>
+        /// <returns>The map with the specified ID.</returns>
+        /// <response code="404">If the map is not found.</response>
         [HttpGet("{id}", Name = "GetMap")]
         public IActionResult GetMapById(int id)
         {
@@ -31,12 +45,29 @@ namespace robot_controller_api.Controllers
             return Ok(map);
         }
 
+        /// <summary>
+        /// Creates a new map.
+        /// </summary>
+        /// <param name="newMap">A new map from the HTTP request.</param>
+        /// <returns>The newly created map.</returns>
+        /// <remarks>
+        /// Sample request:
+        ///
+        /// POST /api/maps
+        /// {
+        ///   "name": "MoonBase",
+        ///   "columns": 5,
+        ///   "rows": 5
+        /// }
+        /// </remarks>
+        /// <response code="201">Returns the newly created map</response>
+        /// <response code="400">If the map is null</response>
+        /// <response code="409">If a map with the same name already exists.</response>
         [HttpPost()]
         public IActionResult AddMap([FromBody] Map newMap)
         {
             if (newMap == null)
                 return BadRequest();
-
 
             // Check for duplicate by name (case-insensitive)
             var all = Persistence.MapDataAccess.GetMaps();
@@ -48,6 +79,15 @@ namespace robot_controller_api.Controllers
             return CreatedAtRoute("GetMap", new { id = newId }, created);
         }
 
+        /// <summary>
+        /// Updates an existing map.
+        /// </summary>
+        /// <param name="id">The ID of the map to update.</param>
+        /// <param name="updatedMap">The updated map object.</param>
+        /// <response code="204">If the update is successful.</response>
+        /// <response code="400">If the request body is invalid.</response>
+        /// <response code="404">If the map is not found.</response>
+        /// <response code="409">If a map with the same name already exists.</response>
         [HttpPut("{id}")]
         public IActionResult UpdateMap(int id, [FromBody] Map updatedMap)
         {
@@ -57,7 +97,6 @@ namespace robot_controller_api.Controllers
             var existing = Persistence.MapDataAccess.GetMapById(id);
             if (existing == null)
                 return NotFound();
-
 
             // Check for duplicate by name (ignore self, case-insensitive)
             var all = Persistence.MapDataAccess.GetMaps();
@@ -71,6 +110,12 @@ namespace robot_controller_api.Controllers
             return NoContent();
         }
 
+        /// <summary>
+        /// Deletes a map by its ID.
+        /// </summary>
+        /// <param name="id">The ID of the map to delete.</param>
+        /// <response code="204">If the deletion is successful.</response>
+        /// <response code="404">If the map is not found.</response>
         [HttpDelete("{id}")]
         public IActionResult DeleteMap(int id)
         {
@@ -83,6 +128,15 @@ namespace robot_controller_api.Controllers
             return NoContent();
         }
 
+        /// <summary>
+        /// Checks if a coordinate is on the map.
+        /// </summary>
+        /// <param name="id">The ID of the map.</param>
+        /// <param name="x">The X coordinate.</param>
+        /// <param name="y">The Y coordinate.</param>
+        /// <returns>True if the coordinate is on the map, otherwise false.</returns>
+        /// <response code="400">If the coordinates are invalid.</response>
+        /// <response code="404">If the map is not found.</response>
         [HttpGet("{id}/{x}-{y}")]
         public IActionResult CheckCoordinate(int id, int x, int y)
         {

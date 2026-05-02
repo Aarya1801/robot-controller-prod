@@ -58,3 +58,11 @@ C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-contr
 C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\obj\Debug\net8.0\robot-co.046F2A72.Up2Date
 C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\obj\Debug\net8.0\robot-controller-api.genruntimeconfig.cache
 C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\obj\Debug\net8.0\ref\robot-controller-api.dll
+C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\bin\Debug\net8.0\robot-controller-api.staticwebassets.runtime.json
+C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\bin\Debug\net8.0\robot-controller-api.xml
+C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\bin\Debug\net8.0\Microsoft.OpenApi.dll
+C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\obj\Debug\net8.0\robot-controller-api.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\aarya\Documents\Deakin\2026\T1\SIT331\robot-controller-prod\robot-controller-api\obj\Debug\net8.0\robot-controller-api.xml

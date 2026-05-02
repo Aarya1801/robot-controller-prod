@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>robot-controller-api</name>
+    </assembly>
+    <members>
+        <member name="M:robot_controller_api.Controllers.MapsController.GetAllMaps">
+            <summary>
+            Gets all maps.
+            </summary>
+            <returns>List of all maps.</returns>
+        </member>
+        <member name="M:robot_controller_api.Controllers.MapsController.GetSquareMaps">
+            <summary>
+            Gets all square maps (where columns == rows).
+            </summary>
+            <returns>List of square maps.</returns>
+        </member>
+        <member name="M:robot_controller_api.Controllers.MapsController.GetMapById(System.Int32)">
+            <summary>
+            Gets a map by its ID.
+            </summary>
+            <param name="id">The ID of the map.</param>
+            <returns>The map with the specified ID.</returns>
+            <response code="404">If the map is not found.</response>
+        </member>
+        <member name="M:robot_controller_api.Controllers.MapsController.AddMap(robot_controller_api.Map)">
+             <summary>
+             Creates a new map.
+             </summary>
+             <param name="newMap">A new map from the HTTP request.</param>
+             <returns>The newly created map.</returns>
+             <remarks>
+             Sample request:
+            
+             POST /api/maps
+             {
+               "name": "MoonBase",
+               "columns": 5,
+               "rows": 5
+             }
+             </remarks>
+             <response code="201">Returns the newly created map</response>
+             <response code="400">If the map is null</response>
+             <response code="409">If a map with the same name already exists.</response>
+        </member>
+        <member name="M:robot_controller_api.Controllers.MapsController.UpdateMap(System.Int32,robot_controller_api.Map)">
+            <summary>
+            Updates an existing map.
+            </summary>
+            <param name="id">The ID of the map to update.</param>
+            <param name="updatedMap">The updated map object.</param>
+            <response code="204">If the update is successful.</response>
+            <response code="400">If the request body is invalid.</response>
+            <response code="404">If the map is not found.</response>
+            <response code="409">If a map with the same name already exists.</response>
+        </member>
+        <member name="M:robot_controller_api.Controllers.MapsController.DeleteMap(System.Int32)">
+            <summary>
+            Deletes a map by its ID.
+            </summary>
+            <param name="id">The ID of the map to delete.</param>
+            <response code="204">If the deletion is successful.</response>
+            <response code="404">If the map is not found.</response>
+        </member>
+        <member name="M:robot_controller_api.Controllers.MapsController.CheckCoordinate(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Checks if a coordinate is on the map.
+            </summary>
+            <param name="id">The ID of the map.</param>
+            <param name="x">The X coordinate.</param>
+            <param name="y">The Y coordinate.</param>
+            <returns>True if the coordinate is on the map, otherwise false.</returns>
+            <response code="400">If the coordinates are invalid.</response>
+            <response code="404">If the map is not found.</response>
+        </member>
+        <member name="M:robot_controller_api.Controllers.RobotCommandsController.GetAllRobotCommands">
+            <summary>
+            Gets all robot commands.
+            </summary>
+            <returns>List of all robot commands.</returns>
+        </member>
+        <member name="M:robot_controller_api.Controllers.RobotCommandsController.GetMoveCommandsOnly">
+            <summary>
+            Gets only move commands.
+            </summary>
+            <returns>List of move commands.</returns>
+        </member>
+        <member name="M:robot_controller_api.Controllers.RobotCommandsController.GetRobotCommandById(System.Int32)">
+            <summary>
+            Gets a robot command by its ID.
+            </summary>
+            <param name="id">The ID of the robot command.</param>
+            <returns>The robot command with the specified ID.</returns>
+            <response code="404">If the robot command is not found.</response>
+        </member>
+        <member name="M:robot_controller_api.Controllers.RobotCommandsController.AddRobotCommand(robot_controller_api.RobotCommand)">
+             <summary>
+             Creates a new robot command.
+             </summary>
+             <param name="newCommand">A new robot command from the HTTP request.</param>
+             <returns>The newly created robot command.</returns>
+             <remarks>
+             Sample request:
+            
+             POST /api/robot-commands
+             {
+               "name": "DANCE",
+               "isMoveCommand": true,
+               "description": "Salsa on the Moon"
+             }
+             </remarks>
+             <response code="201">Returns the newly created robot command</response>
+             <response code="400">If the robot command is null</response>
+             <response code="409">If a robot command with the same name already exists.</response>
+        </member>
+        <member name="M:robot_controller_api.Controllers.RobotCommandsController.UpdateRobotCommand(System.Int32,robot_controller_api.RobotCommand)">
+            <summary>
+            Updates an existing robot command.
+            </summary>
+            <param name="id">The ID of the robot command to update.</param>
+            <param name="updatedCommand">The updated robot command object.</param>
+            <response code="204">If the update is successful.</response>
+            <response code="400">If the request body is invalid.</response>
+            <response code="404">If the robot command is not found.</response>
+            <response code="409">If a robot command with the same name already exists.</response>
+        </member>
+        <member name="M:robot_controller_api.Controllers.RobotCommandsController.DeleteRobotCommand(System.Int32)">
+            <summary>
+            Deletes a robot command by its ID.
+            </summary>
+            <param name="id">The ID of the robot command to delete.</param>
+            <response code="204">If the deletion is successful.</response>
+            <response code="404">If the robot command is not found.</response>
+        </member>
+    </members>
+</doc>

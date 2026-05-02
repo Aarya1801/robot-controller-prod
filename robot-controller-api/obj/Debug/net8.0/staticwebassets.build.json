@@ -1,12 +1,331 @@
 {
   "Version": 1,
-  "Hash": "vjvAHYeO4gshYDYXsZ4l5GqXGCyaHc4noP9Le6iZ1Jw=",
+  "Hash": "Cqda0go2Ng4usFrYD3dT3Mms9Vo2pfjtG7S/PAcBg0g=",
   "Source": "robot-controller-api",
   "BasePath": "_content/robot-controller-api",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": [],
-  "Endpoints": []
+  "DiscoveryPatterns": [
+    {
+      "Name": "robot-controller-api\\wwwroot",
+      "Source": "robot-controller-api",
+      "ContentRoot": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\",
+      "BasePath": "_content/robot-controller-api",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\images\\deakin-logo.png",
+      "SourceId": "robot-controller-api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\",
+      "BasePath": "_content/robot-controller-api",
+      "RelativePath": "images/deakin-logo#[.{fingerprint}]?.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "kcdo1z6t0o",
+      "Integrity": "lAbnCCLgxckSdQ4656YMh5/VtW6XTwPhqQ3J52WoO2U=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images\\deakin-logo.png"
+    },
+    {
+      "Identity": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\styles\\robot.css",
+      "SourceId": "robot-controller-api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\",
+      "BasePath": "_content/robot-controller-api",
+      "RelativePath": "styles/robot#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "xco756v0qm",
+      "Integrity": "EWSKnP7LVn8XH3+T8FbAdSafqPG4ozwiNTk6TOcWpr0=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\styles\\robot.css"
+    },
+    {
+      "Identity": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\styles\\theme-flattop.css",
+      "SourceId": "robot-controller-api",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\",
+      "BasePath": "_content/robot-controller-api",
+      "RelativePath": "styles/theme-flattop#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "5ipweew5fc",
+      "Integrity": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\styles\\theme-flattop.css"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "images/deakin-logo.kcdo1z6t0o.png",
+      "AssetFile": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\images\\deakin-logo.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "67869"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"lAbnCCLgxckSdQ4656YMh5/VtW6XTwPhqQ3J52WoO2U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 28 Apr 2026 03:52:47 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "kcdo1z6t0o"
+        },
+        {
+          "Name": "label",
+          "Value": "images/deakin-logo.png"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-lAbnCCLgxckSdQ4656YMh5/VtW6XTwPhqQ3J52WoO2U="
+        }
+      ]
+    },
+    {
+      "Route": "images/deakin-logo.png",
+      "AssetFile": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\images\\deakin-logo.png",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "67869"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/png"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"lAbnCCLgxckSdQ4656YMh5/VtW6XTwPhqQ3J52WoO2U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 28 Apr 2026 03:52:47 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-lAbnCCLgxckSdQ4656YMh5/VtW6XTwPhqQ3J52WoO2U="
+        }
+      ]
+    },
+    {
+      "Route": "styles/robot.css",
+      "AssetFile": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\styles\\robot.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "248"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"EWSKnP7LVn8XH3+T8FbAdSafqPG4ozwiNTk6TOcWpr0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 02 May 2026 10:23:26 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-EWSKnP7LVn8XH3+T8FbAdSafqPG4ozwiNTk6TOcWpr0="
+        }
+      ]
+    },
+    {
+      "Route": "styles/robot.xco756v0qm.css",
+      "AssetFile": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\styles\\robot.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "248"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"EWSKnP7LVn8XH3+T8FbAdSafqPG4ozwiNTk6TOcWpr0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 02 May 2026 10:23:26 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xco756v0qm"
+        },
+        {
+          "Name": "label",
+          "Value": "styles/robot.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-EWSKnP7LVn8XH3+T8FbAdSafqPG4ozwiNTk6TOcWpr0="
+        }
+      ]
+    },
+    {
+      "Route": "styles/theme-flattop.5ipweew5fc.css",
+      "AssetFile": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\styles\\theme-flattop.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "0"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 02 May 2026 10:27:30 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "5ipweew5fc"
+        },
+        {
+          "Name": "label",
+          "Value": "styles/theme-flattop.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+        }
+      ]
+    },
+    {
+      "Route": "styles/theme-flattop.css",
+      "AssetFile": "C:\\Users\\aarya\\Documents\\Deakin\\2026\\T1\\SIT331\\robot-controller-prod\\robot-controller-api\\wwwroot\\styles\\theme-flattop.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "0"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sat, 02 May 2026 10:27:30 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+        }
+      ]
+    }
+  ]
 }
