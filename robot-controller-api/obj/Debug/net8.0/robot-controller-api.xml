@@ -24,7 +24,7 @@
             <returns>The map with the specified ID.</returns>
             <response code="404">If the map is not found.</response>
         </member>
-        <member name="M:robot_controller_api.Controllers.MapsController.AddMap(robot_controller_api.Map)">
+        <member name="M:robot_controller_api.Controllers.MapsController.AddMap(robot_controller_api.MapCreateDto)">
              <summary>
              Creates a new map.
              </summary>
@@ -94,7 +94,7 @@
             <returns>The robot command with the specified ID.</returns>
             <response code="404">If the robot command is not found.</response>
         </member>
-        <member name="M:robot_controller_api.Controllers.RobotCommandsController.AddRobotCommand(robot_controller_api.RobotCommand)">
+        <member name="M:robot_controller_api.Controllers.RobotCommandsController.AddRobotCommand(robot_controller_api.RobotCommandCreateDto)">
              <summary>
              Creates a new robot command.
              </summary>

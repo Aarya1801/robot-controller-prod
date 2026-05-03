@@ -9,6 +9,12 @@ namespace robot_controller_api.Controllers
     [Route("api/robot-commands")]
     public class RobotCommandsController : ControllerBase
     {
+        private readonly Persistence.IRobotCommandDataAccess _robotCommandDataAccess;
+
+        public RobotCommandsController(Persistence.IRobotCommandDataAccess robotCommandDataAccess)
+        {
+            _robotCommandDataAccess = robotCommandDataAccess;
+        }
         /// <summary>
         /// Gets all robot commands.
         /// </summary>
@@ -16,7 +22,7 @@ namespace robot_controller_api.Controllers
         [HttpGet()]
         public ActionResult<IEnumerable<RobotCommand>> GetAllRobotCommands()
         {
-            return Ok(Persistence.RobotCommandDataAccess.GetRobotCommands());
+            return Ok(_robotCommandDataAccess.GetRobotCommands());
         }
 
         /// <summary>
@@ -26,7 +32,7 @@ namespace robot_controller_api.Controllers
         [HttpGet("move")]
         public ActionResult<IEnumerable<RobotCommand>> GetMoveCommandsOnly()
         {
-            var all = Persistence.RobotCommandDataAccess.GetRobotCommands();
+            var all = _robotCommandDataAccess.GetRobotCommands();
             return Ok(all.Where(cmd => cmd.IsMoveCommand));
         }
 
@@ -39,7 +45,7 @@ namespace robot_controller_api.Controllers
         [HttpGet("{id}", Name = "GetRobotCommand")]
         public IActionResult GetRobotCommandById(int id)
         {
-            var command = Persistence.RobotCommandDataAccess.GetRobotCommandById(id);
+            var command = _robotCommandDataAccess.GetRobotCommandById(id);
             if (command == null)
                 return NotFound();
             return Ok(command);
@@ -64,20 +70,26 @@ namespace robot_controller_api.Controllers
         /// <response code="400">If the robot command is null</response>
         /// <response code="409">If a robot command with the same name already exists.</response>
         [HttpPost()]
-        public IActionResult AddRobotCommand([FromBody] RobotCommand newCommand)
+        public IActionResult AddRobotCommand([FromBody] RobotCommandCreateDto newCommandDto)
         {
-            if (newCommand == null)
+            if (newCommandDto == null)
                 return BadRequest();
 
             // Check for name conflict
-            var all = Persistence.RobotCommandDataAccess.GetRobotCommands();
-            if (all.Any(c => c.Name.Equals(newCommand.Name, StringComparison.OrdinalIgnoreCase)))
+            var all = _robotCommandDataAccess.GetRobotCommands();
+            if (all.Any(c => c.Name.Equals(newCommandDto.Name, StringComparison.OrdinalIgnoreCase)))
                 return Conflict();
 
-            newCommand.CreatedDate = DateTime.Now;
-            newCommand.ModifiedDate = DateTime.Now;
-            int newId = Persistence.RobotCommandDataAccess.AddRobotCommand(newCommand);
-            var created = Persistence.RobotCommandDataAccess.GetRobotCommandById(newId);
+            var newCommand = new RobotCommand
+            {
+                Name = newCommandDto.Name,
+                Description = newCommandDto.Description,
+                IsMoveCommand = newCommandDto.IsMoveCommand,
+                CreatedDate = DateTime.Now,
+                ModifiedDate = DateTime.Now
+            };
+            int newId = _robotCommandDataAccess.AddRobotCommand(newCommand);
+            var created = _robotCommandDataAccess.GetRobotCommandById(newId);
             return CreatedAtRoute("GetRobotCommand", new { id = newId }, created);
         }
 
@@ -96,19 +108,19 @@ namespace robot_controller_api.Controllers
             if (updatedCommand == null)
                 return BadRequest();
 
-            var existing = Persistence.RobotCommandDataAccess.GetRobotCommandById(id);
+            var existing = _robotCommandDataAccess.GetRobotCommandById(id);
             if (existing == null)
                 return NotFound();
 
             // Check for name conflict (ignore self)
-            var all = Persistence.RobotCommandDataAccess.GetRobotCommands();
+            var all = _robotCommandDataAccess.GetRobotCommands();
             if (all.Any(c => c.Id != id && c.Name.Equals(updatedCommand.Name, StringComparison.OrdinalIgnoreCase)))
                 return Conflict();
 
             updatedCommand.Id = id;
             updatedCommand.CreatedDate = existing.CreatedDate;
             updatedCommand.ModifiedDate = DateTime.Now;
-            bool updated = Persistence.RobotCommandDataAccess.UpdateRobotCommand(id, updatedCommand);
+            bool updated = _robotCommandDataAccess.UpdateRobotCommand(id, updatedCommand);
             if (!updated)
                 return StatusCode(500);
             return NoContent();
@@ -123,12 +135,9 @@ namespace robot_controller_api.Controllers
         [HttpDelete("{id}")]
         public IActionResult DeleteRobotCommand(int id)
         {
-            var existing = Persistence.RobotCommandDataAccess.GetRobotCommandById(id);
-            if (existing == null)
-                return NotFound();
-            bool deleted = Persistence.RobotCommandDataAccess.DeleteRobotCommand(id);
+            var deleted = _robotCommandDataAccess.DeleteRobotCommand(id);
             if (!deleted)
-                return StatusCode(500);
+                return NotFound();
             return NoContent();
         }
     }

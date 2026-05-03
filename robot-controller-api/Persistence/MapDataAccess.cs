@@ -5,11 +5,11 @@ using robot_controller_api;
 
 namespace robot_controller_api.Persistence
 {
-	public static class MapDataAccess
+	public class MapDataAccess : IMapDataAccess
 	{
 		private const string CONNECTION_STRING = "Host=localhost;Username=postgres;Password=aarya;Database=sit331";
 
-		public static List<Map> GetMaps()
+		public List<Map> GetMaps()
 		{
 			var maps = new List<Map>();
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
@@ -33,7 +33,7 @@ namespace robot_controller_api.Persistence
 			return maps;
 		}
 
-		public static Map? GetMapById(int id)
+		public Map? GetMapById(int id)
 		{
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
 			conn.Open();
@@ -56,7 +56,7 @@ namespace robot_controller_api.Persistence
 			return null;
 		}
 
-		public static int AddMap(Map map)
+		public int AddMap(Map map)
 		{
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
 			conn.Open();
@@ -66,7 +66,7 @@ namespace robot_controller_api.Persistence
 			return (int)cmd.ExecuteScalar();
 		}
 
-		public static bool UpdateMap(int id, Map map)
+		public bool UpdateMap(int id, Map map)
 		{
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
 			conn.Open();
@@ -77,7 +77,7 @@ namespace robot_controller_api.Persistence
 			return cmd.ExecuteNonQuery() > 0;
 		}
 
-		public static bool DeleteMap(int id)
+		public bool DeleteMap(int id)
 		{
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
 			conn.Open();

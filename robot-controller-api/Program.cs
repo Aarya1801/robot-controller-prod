@@ -23,6 +23,10 @@ builder.Services.AddSwaggerGen(options =>
     options.IncludeXmlComments(System.IO.Path.Combine(AppContext.BaseDirectory, xmlFilename));
 });
 
+// Use repository pattern with FastMember ORM
+builder.Services.AddScoped<robot_controller_api.Persistence.IRobotCommandDataAccess, robot_controller_api.Persistence.RobotCommandRepository>();
+builder.Services.AddScoped<robot_controller_api.Persistence.IMapDataAccess, robot_controller_api.Persistence.MapRepository>();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())

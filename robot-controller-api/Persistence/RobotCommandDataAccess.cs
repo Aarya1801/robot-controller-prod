@@ -5,11 +5,11 @@ using robot_controller_api;
 
 namespace robot_controller_api.Persistence
 {
-	public static class RobotCommandDataAccess
+	public class RobotCommandDataAccess : IRobotCommandDataAccess
 	{
 		private const string CONNECTION_STRING = "Host=localhost;Username=postgres;Password=aarya;Database=sit331";
 
-		public static List<RobotCommand> GetRobotCommands()
+		public List<RobotCommand> GetRobotCommands()
 		{
 			var robotCommands = new List<RobotCommand>();
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
@@ -32,7 +32,7 @@ namespace robot_controller_api.Persistence
 			return robotCommands;
 		}
 
-		public static RobotCommand? GetRobotCommandById(int id)
+		public RobotCommand? GetRobotCommandById(int id)
 		{
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
 			conn.Open();
@@ -54,7 +54,7 @@ namespace robot_controller_api.Persistence
 			return null;
 		}
 
-		public static int AddRobotCommand(RobotCommand command)
+		public int AddRobotCommand(RobotCommand command)
 		{
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
 			conn.Open();
@@ -67,7 +67,7 @@ namespace robot_controller_api.Persistence
 			return (int)cmd.ExecuteScalar();
 		}
 
-		public static bool UpdateRobotCommand(int id, RobotCommand command)
+		public bool UpdateRobotCommand(int id, RobotCommand command)
 		{
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
 			conn.Open();
@@ -81,7 +81,7 @@ namespace robot_controller_api.Persistence
 			return cmd.ExecuteNonQuery() > 0;
 		}
 
-		public static bool DeleteRobotCommand(int id)
+		public bool DeleteRobotCommand(int id)
 		{
 			using var conn = new NpgsqlConnection(CONNECTION_STRING);
 			conn.Open();
