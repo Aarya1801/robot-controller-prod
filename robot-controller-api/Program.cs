@@ -24,8 +24,11 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 // Use repository pattern with FastMember ORM
-builder.Services.AddScoped<robot_controller_api.Persistence.IRobotCommandDataAccess, robot_controller_api.Persistence.RobotCommandRepository>();
-builder.Services.AddScoped<robot_controller_api.Persistence.IMapDataAccess, robot_controller_api.Persistence.MapRepository>();
+
+// Use EF Core repositories
+builder.Services.AddScoped<robot_controller_api.Persistence.IRobotCommandDataAccess, robot_controller_api.Persistence.RobotCommandEF>();
+builder.Services.AddScoped<robot_controller_api.Persistence.IMapDataAccess, robot_controller_api.Persistence.MapEF>();
+builder.Services.AddScoped<robot_controller_api.Persistence.RobotContext>();
 
 var app = builder.Build();
 

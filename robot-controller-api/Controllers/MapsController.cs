@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using robot_controller_api.Models;
 
 namespace robot_controller_api.Controllers
 {

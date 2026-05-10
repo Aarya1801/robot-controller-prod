@@ -1,7 +1,7 @@
 using Npgsql;
 using System.Collections.Generic;
 using System;
-using robot_controller_api;
+using robot_controller_api.Models;
 
 namespace robot_controller_api.Persistence
 {
