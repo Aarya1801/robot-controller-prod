@@ -28,7 +28,23 @@ builder.Services.AddSwaggerGen(options =>
 // Use EF Core repositories
 builder.Services.AddScoped<robot_controller_api.Persistence.IRobotCommandDataAccess, robot_controller_api.Persistence.RobotCommandEF>();
 builder.Services.AddScoped<robot_controller_api.Persistence.IMapDataAccess, robot_controller_api.Persistence.MapEF>();
+
 builder.Services.AddScoped<robot_controller_api.Persistence.RobotContext>();
+builder.Services.AddScoped<robot_controller_api.Persistence.UserDataAccess>();
+
+// Add authentication and authorization
+builder.Services.AddAuthentication("BasicAuthentication")
+    .AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions,
+        robot_controller_api.Authentication.BasicAuthenticationHandler>(
+        "BasicAuthentication", options => { });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOnly", policy =>
+        policy.RequireClaim(System.Security.Claims.ClaimTypes.Role, "Admin"));
+    options.AddPolicy("UserOnly", policy =>
+        policy.RequireClaim(System.Security.Claims.ClaimTypes.Role, "Admin", "User"));
+});
 
 var app = builder.Build();
 
@@ -40,6 +56,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 
+
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseHttpsRedirection();
 
 app.MapControllers();

@@ -21,6 +21,7 @@ namespace robot_controller_api.Controllers
         /// </summary>
         /// <returns>List of all maps.</returns>
         [HttpGet()]
+        [Microsoft.AspNetCore.Authorization.Authorize(Policy = "UserOnly")]
         public ActionResult<IEnumerable<Map>> GetAllMaps()
         {
             return Ok(_mapDataAccess.GetMaps());
@@ -31,6 +32,7 @@ namespace robot_controller_api.Controllers
         /// </summary>
         /// <returns>List of square maps.</returns>
         [HttpGet("square")]
+        [Microsoft.AspNetCore.Authorization.Authorize(Policy = "UserOnly")]
         public ActionResult<IEnumerable<Map>> GetSquareMaps()
         {
             var all = _mapDataAccess.GetMaps();
@@ -44,6 +46,7 @@ namespace robot_controller_api.Controllers
         /// <returns>The map with the specified ID.</returns>
         /// <response code="404">If the map is not found.</response>
         [HttpGet("{id}", Name = "GetMap")]
+        [Microsoft.AspNetCore.Authorization.Authorize(Policy = "UserOnly")]
         public IActionResult GetMapById(int id)
         {
             var map = _mapDataAccess.GetMapById(id);
@@ -58,6 +61,7 @@ namespace robot_controller_api.Controllers
         /// <param name="newMap">A new map from the HTTP request.</param>
         /// <returns>The newly created map.</returns>
         /// <remarks>
+        [Microsoft.AspNetCore.Authorization.Authorize(Policy = "AdminOnly")]
         /// Sample request:
         ///
         /// POST /api/maps

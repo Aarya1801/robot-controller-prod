@@ -16,12 +16,12 @@ public partial class RobotContext : DbContext
     {
     }
 
-    public virtual DbSet<Map> Maps { get; set; }
 
+    public virtual DbSet<Map> Maps { get; set; }
     public virtual DbSet<RobotCommand> RobotCommands { get; set; }
+    public virtual DbSet<UserModel> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
         => optionsBuilder.UseNpgsql("Host=localhost;Database=sit331;Username=postgres;Password=aarya");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -63,6 +63,43 @@ public partial class RobotContext : DbContext
                 .HasColumnName("description");
             entity.Property(e => e.IsMoveCommand)
                 .HasColumnName("ismovecommand");
+            entity.Property(e => e.CreatedDate)
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("createddate");
+            entity.Property(e => e.ModifiedDate)
+                .HasColumnType("timestamp without time zone")
+                .HasColumnName("modifieddate");
+        });
+
+        modelBuilder.Entity<UserModel>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("pk_user");
+            entity.ToTable("user");
+            entity.Property(e => e.Id)
+                .UseIdentityAlwaysColumn()
+                .HasColumnName("id");
+            entity.Property(e => e.Email)
+                .IsRequired()
+                .HasMaxLength(255)
+                .HasColumnName("email");
+            entity.Property(e => e.FirstName)
+                .IsRequired()
+                .HasMaxLength(100)
+                .HasColumnName("firstname");
+            entity.Property(e => e.LastName)
+                .IsRequired()
+                .HasMaxLength(100)
+                .HasColumnName("lastname");
+            entity.Property(e => e.PasswordHash)
+                .IsRequired()
+                .HasMaxLength(255)
+                .HasColumnName("passwordhash");
+            entity.Property(e => e.Description)
+                .HasMaxLength(800)
+                .HasColumnName("description");
+            entity.Property(e => e.Role)
+                .HasMaxLength(50)
+                .HasColumnName("role");
             entity.Property(e => e.CreatedDate)
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("createddate");

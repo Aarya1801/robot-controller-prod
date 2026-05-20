@@ -24,26 +24,7 @@
             <returns>The map with the specified ID.</returns>
             <response code="404">If the map is not found.</response>
         </member>
-        <member name="M:robot_controller_api.Controllers.MapsController.AddMap(robot_controller_api.MapCreateDto)">
-             <summary>
-             Creates a new map.
-             </summary>
-             <param name="newMap">A new map from the HTTP request.</param>
-             <returns>The newly created map.</returns>
-             <remarks>
-             Sample request:
-            
-             POST /api/maps
-             {
-               "name": "MoonBase",
-               "columns": 5,
-               "rows": 5
-             }
-             </remarks>
-             <response code="201">Returns the newly created map</response>
-             <response code="400">If the map is null</response>
-             <response code="409">If a map with the same name already exists.</response>
-        </member>
+        <!-- Badly formed XML comment ignored for member "M:robot_controller_api.Controllers.MapsController.AddMap(robot_controller_api.MapCreateDto)" -->
         <member name="M:robot_controller_api.Controllers.MapsController.UpdateMap(System.Int32,robot_controller_api.Map)">
             <summary>
             Updates an existing map.
@@ -94,26 +75,7 @@
             <returns>The robot command with the specified ID.</returns>
             <response code="404">If the robot command is not found.</response>
         </member>
-        <member name="M:robot_controller_api.Controllers.RobotCommandsController.AddRobotCommand(robot_controller_api.RobotCommandCreateDto)">
-             <summary>
-             Creates a new robot command.
-             </summary>
-             <param name="newCommand">A new robot command from the HTTP request.</param>
-             <returns>The newly created robot command.</returns>
-             <remarks>
-             Sample request:
-            
-             POST /api/robot-commands
-             {
-               "name": "DANCE",
-               "isMoveCommand": true,
-               "description": "Salsa on the Moon"
-             }
-             </remarks>
-             <response code="201">Returns the newly created robot command</response>
-             <response code="400">If the robot command is null</response>
-             <response code="409">If a robot command with the same name already exists.</response>
-        </member>
+        <!-- Badly formed XML comment ignored for member "M:robot_controller_api.Controllers.RobotCommandsController.AddRobotCommand(robot_controller_api.RobotCommandCreateDto)" -->
         <member name="M:robot_controller_api.Controllers.RobotCommandsController.UpdateRobotCommand(System.Int32,robot_controller_api.RobotCommand)">
             <summary>
             Updates an existing robot command.

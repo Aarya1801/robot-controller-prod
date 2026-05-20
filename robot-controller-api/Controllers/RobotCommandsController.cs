@@ -21,6 +21,7 @@ namespace robot_controller_api.Controllers
         /// </summary>
         /// <returns>List of all robot commands.</returns>
         [HttpGet()]
+        [Microsoft.AspNetCore.Authorization.Authorize(Policy = "UserOnly")]
         public ActionResult<IEnumerable<RobotCommand>> GetAllRobotCommands()
         {
             return Ok(_robotCommandDataAccess.GetRobotCommands());
@@ -31,6 +32,7 @@ namespace robot_controller_api.Controllers
         /// </summary>
         /// <returns>List of move commands.</returns>
         [HttpGet("move")]
+        [Microsoft.AspNetCore.Authorization.Authorize(Policy = "UserOnly")]
         public ActionResult<IEnumerable<RobotCommand>> GetMoveCommandsOnly()
         {
             var all = _robotCommandDataAccess.GetRobotCommands();
@@ -44,6 +46,7 @@ namespace robot_controller_api.Controllers
         /// <returns>The robot command with the specified ID.</returns>
         /// <response code="404">If the robot command is not found.</response>
         [HttpGet("{id}", Name = "GetRobotCommand")]
+        [Microsoft.AspNetCore.Authorization.Authorize(Policy = "UserOnly")]
         public IActionResult GetRobotCommandById(int id)
         {
             var command = _robotCommandDataAccess.GetRobotCommandById(id);
@@ -58,6 +61,7 @@ namespace robot_controller_api.Controllers
         /// <param name="newCommand">A new robot command from the HTTP request.</param>
         /// <returns>The newly created robot command.</returns>
         /// <remarks>
+        [Microsoft.AspNetCore.Authorization.Authorize(Policy = "AdminOnly")]
         /// Sample request:
         ///
         /// POST /api/robot-commands
